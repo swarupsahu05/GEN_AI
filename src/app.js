@@ -1,13 +1,14 @@
-const express = require("express")
-const app = express()
+const express = require("express");
+const app = express();
+const cookieParser = require("cookie-parser");
 
-app.use(express.json())
+app.use(express.json());
+app.use(cookieParser());
 
+// Require all routes
+const authRouter = require("./routes/auth.routes");
 
-//require all the routes here
-const authRouter = require("./routes/auth.routes") 
+// Use all routes
+app.use("/api/auth", authRouter);
 
-//using all the routes here 
-app.use("/api/auth", authRouter)
-
-module.exports = app   
+module.exports = app;

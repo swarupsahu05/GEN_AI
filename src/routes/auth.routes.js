@@ -1,5 +1,6 @@
 const express = require ('express')
 const authController = require("../controller/auth.controller")
+const authMiddleware = require("../middlewares/auth.midddleware")
 
 const authRouter = express.Router()
 
@@ -17,5 +18,20 @@ authRouter.post("/register",authController.registerUserController)
  */
 
 authRouter.post("/login", authController.loginUserController )
+
+/**
+ * @route   GET/api/auth/logOUT
+ * @description Clear token from the user cookie and the toen in blacklist 
+ * @access public
+ */
+authRouter.get("/logout", authController.logoutUserController)
+
+/**
+ * @route   GET/api/auth/get-me
+ * @description get the current logged in user detailes 
+ * @access private
+ */
+
+authRouter.get("/get-me", authMiddleware.authUser,authController.getMeController)
 
 module.exports = authRouter   
